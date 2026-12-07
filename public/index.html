@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mr Ismail Bot - تنصيب</title>
+<style>
+body{background:#0a0a0a;color:#fff;font-family:Arial;text-align:center;padding:20px}
+.box{background:#111;border:1px solid #22c55e;border-radius:20px;padding:20px;max-width:400px;margin:auto}
+h1{color:#22c55e} input{width:90%;padding:14px;border-radius:12px;border:1px solid #333;background:#222;color:#fff;font-size:16px;margin:10px 0}
+button{width:95%;padding:14px;background:#22c55e;border:none;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer}
+#code{font-size:32px;letter-spacing:4px;color:#22c55e;margin:15px;font-weight:bold;display:none}
+</style></head>
+<body>
+<div class="box">
+<h1>🤖 Mr Ismail Bot</h1>
+<p>دخل نمرتك و جيب كود الربط الحقيقي</p>
+<input id="phone" placeholder="212612345678">
+<button onclick="getCode()">🔑 جيب كود الربط</button>
+<div id="code"></div>
+<p id="msg"></p>
+<p style="font-size:13px;color:#aaa">سير لواتساب > أجهزة مرتبطة > ربط بواسطة رقم الهاتف و دخل الكود</p>
+</div>
+<script>
+async function getCode(){
+ const phone=document.getElementById('phone').value;
+ document.getElementById('msg').innerText='كيتولد الكود... تسنى';
+ const r=await fetch('/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone})});
+ const d=await r.json();
+ if(d.success){ document.getElementById('code').style.display='block'; document.getElementById('code').innerText=d.code; document.getElementById('msg').innerText='دخل هاد الكود فواتساب دابا ✅'; }
+ else document.getElementById('msg').innerText='خطأ: '+d.error;
+}
+</script>
+</body></html>
